@@ -1,0 +1,22 @@
+# Static information about the filesystems.
+# See fstab(5) for details.
+
+# <file system> <dir> <type> <options> <dump> <pass>
+# /dev/mapper/vg0-root
+UUID=5cfdf2d4-aebd-4679-9d73-58ed3bdae44e	/         	ext4      	rw,relatime	0 1
+
+# /dev/sda1
+UUID=8355-1455      	/boot     	vfat      	rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro	0 2
+
+# /dev/mapper/vg0-home
+UUID=3075e668-4c1d-4bea-ae3b-97ffb327dd50	/home     	ext4      	rw,relatime	0 2
+
+# /dev/mapper/vg0-partage
+UUID=5cfdba41-86e8-4d4a-a123-f29901ab7b0b	/partage  	ext4      	rw,relatime	0 2
+
+# /dev/mapper/vg0-vbox
+UUID=b7ce49b1-c46c-4a51-9517-688029e0d03f	/var/lib/virtualbox	ext4      	rw,relatime	0 2
+
+# /dev/mapper/vg0-swap
+UUID=88eb4bfa-5804-4830-b100-67547610abf3	none      	swap      	defaults  	0 0
+

@@ -1,0 +1,8 @@
+exec --no-startup-id setxkbmap fr
+set  Mod4
+bindsym +Return exec terminator
+bindsym +d exec dmenu_run
+bindsym +Shift+q kill
+bar {
+    status_command i3status
+}

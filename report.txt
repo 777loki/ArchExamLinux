@@ -1,0 +1,161 @@
+! ACCESS VERIFICATION HERE : /mnt/report.txt !
+HOSTNAME: archexam
+
+! DISKS !
+NAME                 FSTYPE      FSVER            LABEL       UUID                                   FSAVAIL FSUSE% MOUNTPOINTS
+loop0                squashfs    4.0                                                                       0   100% /run/archiso/airootfs
+sda                                                                                                                 
+├─sda1               vfat        FAT32                        8355-1455                                 462M    10% /mnt/boot
+└─sda2               crypto_LUKS 2                            4dce632a-0ca2-4b63-b256-e71591ccdfba                  
+  └─cryptlvm         LVM2_member LVM2 001                     EImN10-ALeQ-qA4i-rPH8-yc02-6bho-KiKvt9                
+    ├─vg0-root       ext4        1.0                          5cfdf2d4-aebd-4679-9d73-58ed3bdae44e     18.9G    17% /mnt
+    ├─vg0-swap       swap        1                            88eb4bfa-5804-4830-b100-67547610abf3                  [SWAP]
+    ├─vg0-partage    ext4        1.0                          5cfdba41-86e8-4d4a-a123-f29901ab7b0b      4.6G     0% /mnt/partage
+    ├─vg0-vbox       ext4        1.0                          b7ce49b1-c46c-4a51-9517-688029e0d03f      9.2G     0% /mnt/var/lib/virtualbox
+    ├─vg0-secret     crypto_LUKS 2                            d6752fc4-9caa-4b6b-a1e8-571a75560cc5                  
+    │ └─secret_crypt ext4        1.0                          32e6fcc8-29fb-4dc3-8aa1-a2cc8a8cac68                  
+    └─vg0-home       ext4        1.0                          3075e668-4c1d-4bea-ae3b-97ffb327dd50     19.9G     0% /mnt/home
+sr0                  iso9660     Joliet Extension ARCH_202602 2026-02-01-08-05-47-00                       0   100% /run/archiso/bootmnt
+
+! PASSWD !
+root:x:0:0::/root:/usr/bin/bash
+bin:x:1:1::/:/usr/bin/nologin
+daemon:x:2:2::/:/usr/bin/nologin
+mail:x:8:12::/var/spool/mail:/usr/bin/nologin
+ftp:x:14:11::/srv/ftp:/usr/bin/nologin
+http:x:33:33::/srv/http:/usr/bin/nologin
+nobody:x:65534:65534:Kernel Overflow User:/:/usr/bin/nologin
+dbus:x:81:81:System Message Bus:/:/usr/bin/nologin
+systemd-coredump:x:978:978:systemd Core Dumper:/:/usr/bin/nologin
+systemd-network:x:977:977:systemd Network Management:/:/usr/bin/nologin
+systemd-oom:x:976:976:systemd Userspace OOM Killer:/:/usr/bin/nologin
+systemd-journal-remote:x:975:975:systemd Journal Remote:/:/usr/bin/nologin
+systemd-resolve:x:974:974:systemd Resolver:/:/usr/bin/nologin
+systemd-timesync:x:973:973:systemd Time Synchronization:/:/usr/bin/nologin
+tss:x:972:972:tss user for tpm2:/:/usr/bin/nologin
+uuidd:x:971:971:UUID generator helper daemon:/var/lib/libuuid:/usr/bin/nologin
+alpm:x:970:970:Arch Linux Package Management:/:/usr/bin/nologin
+avahi:x:969:969:Avahi mDNS/DNS-SD daemon:/:/usr/bin/nologin
+git:x:968:968:git daemon user:/:/usr/bin/git-shell
+pcscd:x:967:967:PC/SC Smart Card Daemon:/:/usr/bin/nologin
+polkitd:x:102:102:User for polkitd:/:/usr/bin/nologin
+Enzo:x:1000:1001::/home/Enzo:/bin/bash
+kid:x:1001:1002::/home/kid:/bin/bash
+
+! GROUPS ! 
+root:x:0:root
+sys:x:3:bin
+mem:x:8:
+ftp:x:11:
+mail:x:12:
+log:x:19:
+smmsp:x:25:
+proc:x:26:
+games:x:50:
+lock:x:54:
+network:x:90:
+floppy:x:94:
+scanner:x:96:
+power:x:98:
+nobody:x:65534:
+adm:x:999:daemon
+wheel:x:998:Enzo
+empower:x:997:
+utmp:x:996:
+audio:x:995:
+clock:x:994:
+disk:x:993:
+input:x:992:
+kmem:x:991:
+kvm:x:990:
+lp:x:989:
+optical:x:988:
+render:x:987:
+sgx:x:986:
+storage:x:985:
+tty:x:5:
+uucp:x:984:
+video:x:983:
+users:x:982:
+groups:x:981:
+systemd-journal:x:980:
+rfkill:x:979:
+bin:x:1:daemon
+daemon:x:2:bin
+http:x:33:
+dbus:x:81:
+systemd-coredump:x:978:
+systemd-network:x:977:
+systemd-oom:x:976:
+systemd-journal-remote:x:975:
+systemd-resolve:x:974:
+systemd-timesync:x:973:
+tss:x:972:
+uuidd:x:971:
+polkitd:x:102:
+vboxusers:x:108:Enzo
+alpm:x:970:
+avahi:x:969:
+git:x:968:
+pcscd:x:967:
+pack:x:1000:Enzo,kid
+Enzo:x:1001:
+kid:x:1002:
+
+! FSTAB !
+# Static information about the filesystems.
+# See fstab(5) for details.
+
+# <file system> <dir> <type> <options> <dump> <pass>
+# /dev/mapper/vg0-root
+UUID=5cfdf2d4-aebd-4679-9d73-58ed3bdae44e	/         	ext4      	rw,relatime	0 1
+
+# /dev/sda1
+UUID=8355-1455      	/boot     	vfat      	rw,relatime,fmask=0022,dmask=0022,codepage=437,iocharset=ascii,shortname=mixed,utf8,errors=remount-ro	0 2
+
+# /dev/mapper/vg0-home
+UUID=3075e668-4c1d-4bea-ae3b-97ffb327dd50	/home     	ext4      	rw,relatime	0 2
+
+# /dev/mapper/vg0-partage
+UUID=5cfdba41-86e8-4d4a-a123-f29901ab7b0b	/partage  	ext4      	rw,relatime	0 2
+
+# /dev/mapper/vg0-vbox
+UUID=b7ce49b1-c46c-4a51-9517-688029e0d03f	/var/lib/virtualbox	ext4      	rw,relatime	0 2
+
+# /dev/mapper/vg0-swap
+UUID=88eb4bfa-5804-4830-b100-67547610abf3	none      	swap      	defaults  	0 0
+
+
+! INSTALLATION LOGS !
+[2026-02-21T16:08:31+0000] [ALPM] installed firefox (147.0.4-1)
+[2026-02-21T16:08:31+0000] [ALPM] installed openssh (10.2p1-2)
+[2026-02-21T16:08:31+0000] [ALPM] installed htop (3.4.1-1)
+[2026-02-21T16:08:31+0000] [ALPM] installed perl-error (0.17030-3)
+[2026-02-21T16:08:31+0000] [ALPM] installed perl-timedate (2.33-9)
+[2026-02-21T16:08:31+0000] [ALPM] installed perl-mailtools (2.22-3)
+[2026-02-21T16:08:31+0000] [ALPM] installed zlib-ng (2.3.3-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed git (2.53.0-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed liblzf (3.6-5)
+[2026-02-21T16:08:32+0000] [ALPM] installed libtpms (0.10.2-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed libxmu (1.3.1-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed double-conversion (3.4.0-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed libb2 (0.98.1-3)
+[2026-02-21T16:08:32+0000] [ALPM] installed md4c (0.5.2-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed tslib (1.24-1)
+[2026-02-21T16:08:32+0000] [ALPM] installed qt6-translations (6.10.2-1)
+[2026-02-21T16:08:33+0000] [ALPM] installed qt6-base (6.10.2-1)
+[2026-02-21T16:08:33+0000] [ALPM] installed qt6-scxml (6.10.2-1)
+[2026-02-21T16:08:33+0000] [ALPM] installed qt6-tools (6.10.2-1)
+[2026-02-21T16:08:33+0000] [ALPM] installed glu (9.0.3-3)
+[2026-02-21T16:08:33+0000] [ALPM] installed sdl12-compat (1.2.68-2)
+[2026-02-21T16:08:33+0000] [ALPM] installed virtualbox-host-modules-arch (7.2.6-4)
+[2026-02-21T16:08:34+0000] [ALPM] installed virtualbox (7.2.6-1)
+[2026-02-21T16:08:35+0000] [ALPM] installed vim-runtime (9.2.0038-1)
+[2026-02-21T16:08:35+0000] [ALPM] installed vim (9.2.0038-1)
+[2026-02-21T16:08:35+0000] [ALPM] installed bash-completion (2.17.0-3)
+[2026-02-21T16:08:35+0000] [ALPM] installed libpipeline (1.5.8-1)
+[2026-02-21T16:08:35+0000] [ALPM] installed less (1:692-1)
+[2026-02-21T16:08:35+0000] [ALPM] installed man-db (2.13.1-1)
+[2026-02-21T16:08:35+0000] [ALPM] installed man-pages (6.17-1)
+
+! MTAB !
